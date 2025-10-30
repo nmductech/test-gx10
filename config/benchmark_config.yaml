@@ -1,0 +1,61 @@
+# Benchmark Configuration for ASUS GX10
+
+# Performance Thresholds
+thresholds:
+  realtime:
+    fps_good: 30
+    fps_excellent: 60
+    latency_good_ms: 33
+    latency_excellent_ms: 16
+    
+  video_analytics:
+    fps_good: 20
+    fps_excellent: 40
+    map_good: 0.5
+    map_excellent: 0.7
+    
+  fp4_inference:
+    speedup_vs_fp16_good: 2.0
+    speedup_vs_fp16_excellent: 4.0
+    accuracy_loss_threshold: 0.05  # 5%
+    
+  image_generation:
+    time_1024_good_seconds: 10
+    time_1024_excellent_seconds: 5
+    time_2048_good_seconds: 30
+    time_2048_excellent_seconds: 15
+    memory_available_good_gb: 8
+    memory_available_excellent_gb: 16
+
+# Comparison Systems (for reference)
+reference_systems:
+  - name: "RTX 4090"
+    realtime_fps: 120
+    fp4_speedup: 3.5
+    img_gen_1024_time: 3.5
+    
+  - name: "RTX 4080"
+    realtime_fps: 90
+    fp4_speedup: 3.0
+    img_gen_1024_time: 5.0
+    
+  - name: "RTX 4070"
+    realtime_fps: 60
+    fp4_speedup: 2.5
+    img_gen_1024_time: 7.0
+
+# Report Settings
+report:
+  title: "ASUS GX10 Performance Test Report"
+  include_charts: true
+  include_system_info: true
+  include_recommendations: true
+  format: "html"  # html, pdf, markdown
+  
+  chart_types:
+    - "latency_bar"
+    - "throughput_line"
+    - "memory_usage"
+    - "comparison_radar"
+    - "precision_comparison"
+

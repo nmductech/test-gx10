@@ -1,0 +1,104 @@
+# ASUS GX10 Test Configuration
+
+# System Settings
+system:
+  device: "cuda"  # cuda, cpu, or auto
+  mixed_precision: true
+  benchmark_mode: true
+  num_warmup_iterations: 5
+
+# Test 1: Real-Time Processing
+realtime:
+  model_name: "yolov8n"  # Lightweight model for real-time
+  target_fps: 30
+  max_latency_ms: 33
+  video_resolution: [640, 480]
+  batch_size: 1
+  num_threads: 4
+  test_duration_seconds: 60
+
+# Test 2: Video Analytics
+video_analytics:
+  detection_model: "yolov8m"
+  tracking_algorithm: "deep_sort"
+  confidence_threshold: 0.5
+  iou_threshold: 0.45
+  test_videos:
+    - "data/videos/sample_traffic.mp4"
+    - "data/videos/sample_people.mp4"
+  output_fps: 30
+  save_annotated_video: true
+
+# Test 3: FP4 Inference
+fp4_inference:
+  models:
+    - name: "resnet50"
+      type: "image_classification"
+    - name: "bert-base-uncased"
+      type: "nlp"
+    - name: "facebook/opt-1.3b"
+      type: "llm"
+  
+  precision_levels:
+    - "fp32"
+    - "fp16"
+    - "int8"
+    - "int4"  # FP4 equivalent
+  
+  batch_sizes: [1, 4, 8, 16, 32]
+  num_iterations: 100
+  measure_accuracy: true
+  test_dataset: "imagenet_sample"
+
+# Test 4: High Resolution Image Generation
+image_generation:
+  model_name: "stabilityai/stable-diffusion-xl-base-1.0"
+  # model_name: "runwayml/stable-diffusion-v1-5"  # Alternative lighter model
+  
+  resolutions:
+    - [512, 512]
+    - [768, 768]
+    - [1024, 1024]
+    - [1536, 1536]
+    - [2048, 2048]
+  
+  num_inference_steps: 50
+  guidance_scale: 7.5
+  num_images_per_resolution: 5
+  
+  prompts:
+    - "A beautiful landscape with mountains and a lake, highly detailed, 8k"
+    - "Portrait of a person, professional photography, studio lighting"
+    - "Futuristic city skyline at night, cyberpunk style, neon lights"
+  
+  enable_xformers: true
+  enable_attention_slicing: true
+  enable_vae_tiling: true  # For high resolution
+
+# Benchmark Settings
+benchmark:
+  output_dir: "results"
+  save_logs: true
+  generate_html_report: true
+  generate_json_report: true
+  save_system_info: true
+  
+  metrics:
+    - "latency"
+    - "throughput"
+    - "memory_usage"
+    - "gpu_utilization"
+    - "power_consumption"
+    - "temperature"
+  
+  comparison_baseline:
+    cpu_only: true
+    different_precisions: true
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  console_output: true
+  file_output: true
+  log_dir: "results/logs"
+
