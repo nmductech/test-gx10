@@ -70,16 +70,25 @@ test-gx10/
 
 ## 📖 Hướng dẫn sử dụng - ĐỌC ĐÂU TIÊN
 
-### 🚀 Bắt đầu nhanh:
-1. **[QUICK_REFERENCE.md](QUICK_REFERENCE.md)** ⭐ - Cheat sheet 1 trang
-2. **[HOW_TO_RUN.md](HOW_TO_RUN.md)** ⭐⭐ - Hướng dẫn chi tiết cho máy thật vs máy hiện tại
-3. **[EVALUATION_GUIDE.md](EVALUATION_GUIDE.md)** ⭐⭐⭐ - Cách đánh giá kết quả
+### 🚀 Tài liệu chính (4 files):
 
-### 📚 Documents khác:
-- **[QUICK_START.md](QUICK_START.md)** - Bắt đầu trong 5 phút
-- **[GETTING_STARTED.md](GETTING_STARTED.md)** - Setup chi tiết
-- **[TROUBLESHOOTING.md](TROUBLESHOOTING.md)** - Xử lý lỗi
-- **[DEMO_RESULTS.md](DEMO_RESULTS.md)** - Kết quả demo
+1. **[VIDEO_TEST_GUIDE.md](VIDEO_TEST_GUIDE.md)** ⭐⭐⭐
+   - Hướng dẫn test với video đã tải sẵn
+   - Cách chạy script tự động
+   - **BẮT ĐẦU TỪ ĐÂY!**
+
+2. **[OBJECT_DETECTION_GUIDE.md](OBJECT_DETECTION_GUIDE.md)** ⭐⭐
+   - Giải thích chi tiết các model (YOLOv8n → YOLOv8x)
+   - So sánh từ yếu đến mạnh
+   - Use cases thực tế
+
+3. **[DETECTION_QUICK_REF.md](DETECTION_QUICK_REF.md)** ⭐
+   - Tham khảo nhanh, cheat sheet
+   - Lệnh hay dùng
+   - Troubleshooting
+
+4. **[TROUBLESHOOTING.md](TROUBLESHOOTING.md)**
+   - Xử lý lỗi chi tiết
 
 ---
 
